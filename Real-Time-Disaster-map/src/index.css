@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+@layer components {
+  .btn {
+    @apply px-3 py-1.5 rounded-lg font-medium transition-all duration-200 select-none;
+  }
+  .btn-primary {
+    @apply bg-cyan-500 hover:bg-cyan-400 text-slate-900 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40;
+  }
+  .btn-accent {
+    @apply bg-emerald-500 hover:bg-emerald-400 text-slate-900 shadow-lg shadow-emerald-500/25;
+  }
+  .btn-ghost {
+    @apply bg-slate-700/60 hover:bg-slate-600/80 text-slate-200 backdrop-blur-sm;
+  }
+  .chip {
+    @apply px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-600/50 bg-slate-800/80 hover:bg-slate-700/90 transition-all;
+  }
+  .chip-active {
+    @apply bg-cyan-500/90 text-slate-900 border-cyan-400;
+  }
+  .card {
+    @apply bg-slate-800/70 rounded-xl p-3 transition-all hover:ring-2 hover:ring-cyan-500/60 hover:bg-slate-800/90 backdrop-blur-sm;
+  }
+  .stat {
+    @apply bg-slate-800/70 rounded-xl p-2.5 text-center font-semibold transition-all hover:bg-slate-700/80 backdrop-blur-sm;
+  }
+  .legend {
+    @apply bg-slate-900/90 backdrop-blur-md text-slate-200 text-xs rounded-xl p-4 shadow-2xl border border-slate-700/50;
+  }
+  .glass-panel {
+    @apply bg-slate-900/80 backdrop-blur-xl border border-slate-700/50 rounded-xl;
+  }
+}
+
+.skeleton {
+  @apply animate-pulse bg-slate-700/50 rounded;
+}
+
+.pulse {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  position: relative;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.pulse::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  animation: pulse 1.4s ease-out infinite;
+}
+.leaflet-marker-icon:hover .pulse {
+  transform: scale(1.4);
+}
+.sev-low {
+  background: #22c55e;
+  box-shadow: 0 0 14px 4px rgba(34,197,94,0.7);
+}
+.sev-low::after {
+  box-shadow: 0 0 0 0 rgba(34,197,94,0.6);
+}
+.sev-moderate {
+  background: #f59e0b;
+  box-shadow: 0 0 16px 5px rgba(245,158,11,0.7);
+}
+.sev-moderate::after {
+  box-shadow: 0 0 0 0 rgba(245,158,11,0.6);
+}
+.sev-high {
+  background: #f97316;
+  box-shadow: 0 0 18px 6px rgba(249,115,22,0.7);
+}
+.sev-high::after {
+  box-shadow: 0 0 0 0 rgba(249,115,22,0.6);
+}
+.sev-critical {
+  background: #ef4444;
+  box-shadow: 0 0 22px 8px rgba(239,68,68,0.8);
+}
+.sev-critical::after {
+  box-shadow: 0 0 0 0 rgba(239,68,68,0.7);
+}
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  70% { transform: scale(2.8); opacity: 0; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.animate-toast, .animate-fade-in {
+  animation: toast-in 0.25s ease-out;
+}
+
+@keyframes alert-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+.animate-alert-pulse {
+  animation: alert-pulse 2s ease-in-out infinite;
+}
+
+.marker-pulse {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  position: relative;
+  transition: transform 0.2s;
+}
+.marker-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: marker-pulse 1.4s ease-out infinite;
+}
+.leaflet-marker-icon:hover .marker-pulse {
+  transform: scale(1.3);
+}
+@keyframes marker-pulse {
+  0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+  70% { transform: scale(2.5); opacity: 0; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.leaflet-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 300px;
+}
+.leaflet-container .leaflet-map-pane,
+.leaflet-container .leaflet-tile-pane {
+  width: 100%;
+  height: 100%;
+}
+
+.leaflet-popup-content-wrapper {
+  background: rgb(30 41 59 / 0.95);
+  color: rgb(226 232 240);
+  border-radius: 0.5rem;
+  border: 1px solid rgb(71 85 105 / 0.5);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.leaflet-popup-tip {
+  background: rgb(30 41 59 / 0.95);
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.4);
+  border-radius: 8px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(160, 160, 160, 0.6);
+}
